@@ -39,8 +39,8 @@ def forbidden(ip1: str) -> bool:
     return True
     
     
-app = Flask(__name__)
-# app = Flask(__name__, static_folder='assets')  # Переводим статик/ на ассетс/
+# app = Flask(__name__)
+app = Flask(__name__, static_folder='assets')  # Переводим статик/ на ассетс/
 app.config['SECRET_KEY'] = 'uououo'  # Установи уникальный секретный ключ для админки
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///visitors.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False  # Избежать ворнингов
@@ -64,10 +64,11 @@ def home():
         )
         db.session.add(new_entry)
         db.session.commit()
-    print(mip)
+    
     if not forbidden(mip):
         return render_template('forbiden.html')
-    return render_template('index.html')
+    
+    return render_template('starter-page.html')
 
 
 if __name__ == '__main__':
